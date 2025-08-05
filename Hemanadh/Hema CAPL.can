@@ -1,0 +1,27 @@
+﻿/*@!Encoding:65001*/
+includes
+{
+  
+}
+
+variables
+{ 
+  message 0x207 ControlMsg;
+  msTimer timer_ContrilMsg;
+}
+on start
+{
+  
+  setTimer(timer_ContrilMsg,100);
+}
+on timer timer_ContrilMsg
+{
+  ControlMsg.HeightAdjustmentDown.phys=0x01;
+  output(ControlMsg); 
+  setTimer(timer_ContrilMsg,100); 
+}
+on key 'f'
+{
+  cancelTimer(timer_ContrilMsg);
+}
+
